@@ -1,9 +1,16 @@
-# APIShield: AI-Powered API Security Intelligence (front-end prototype)
+# APIShield – API Permission Gap Mapper
+Frontend: `index.html` (GitHub Pages). Backend: `server.js` (Render, Node 20+, no packages).
 
-Open `index.html` in a browser. No build step. Deploy by dragging the folder into Netlify Drop or pushing to GitHub Pages.
+## Deploy
+1. Push `index.html`, `server.js`, `package.json`, `test.js`, `README.md` to a GitHub repo.
+2. Pages: Settings → Pages → deploy from branch `main`, root.
+3. Render: New Web Service from the repo. Build: none. Start: `npm start`.
+   Env vars: `APP_KEY` (12+ chars), `ALLOWED_ORIGIN` (your Pages URL, no path), `ALLOWED_HOSTS` (hosts you may test), `GEMINI_API_KEY` (optional).
+4. Open the Pages site → Analysis → API Permission Gap Mapper.
+   Live demo: backend address = your Render URL, target base = same URL, tokens `viewer-demo`, `user-demo`, `analyst-demo`, `admin-demo`.
 
-**Demo mode.** ZAP and Gemini are not connected. The scan, findings, AI explanation and chat answers are simulated for a practice target. Working on what you paste: Sensitive Data detector, JWT Inspector, Decision Simulator. Guided Demo flow: target allowlist -> scan -> evidence -> AI explanation -> suggested fix diff (needs approval) -> safe PoC -> fix verification.
+## Test locally
+`npm test`, or `ALLOW_HTTP=1 ALLOWED_HOSTS=localhost APP_KEY=test-key-123456 node server.js`.
 
-Not built (needs a backend): real OWASP ZAP scanning, live Gemini calls, FastAPI + MongoDB, JWT login, PDF generation on the server (use Print > Save as PDF here).
-
-Only scan systems you own or are authorised to test.
+## Demo script
+Run analysis → see gaps → Unused permissions → create task → Simulated developer fix ON → Retest → Drift shows gaps cleared.
